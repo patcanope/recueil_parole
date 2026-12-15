@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant Recueil de la Parole de l'Élève</title>
+  <style>
+    :root {
+      --primary: #00555A; /* Teinte institutionnelle Canopé / Éducation */
+      --primary-light: #E6F2F2;
+      --accent: #D9534F;
+      --bg: #F4F7F8;
+      --card: #FFFFFF;
+      --text: #1F2933;
+      --muted: #52606D;
+      --border: #D9E2EC;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mode-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .mode-btn span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 85, 90, 0.12);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .chip:hover, .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .btn-group {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn {
+      padding: 13px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-duck {
+      background: #DE5833;
+      color: #fff;
+    }
+
+    .btn-mistral {
+      background: #1E1E1E;
+      color: #fff;
+    }
+
+    .btn-copy {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      grid-column: 1 / -1;
+    }
+
+    .prompt-preview {
+      background: #F8FAFC;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #102A43;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    details {
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .cadre-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cadre-list li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Assistant — Recueil de la parole de l'élève</h1>
+    <p>Préparez une posture d'écoute ou analysez un échange à posteriori à partir des repères institutionnels (Éduscol, Académie de Grenoble, CIDE, CNCPH).</p>
+    <div class="badge-bar">
+      <span class="badge">Ouvrir la parole</span>
+      <span class="badge">Ne pas enquêter</span>
+      <span class="badge">Adapter aux EBEP</span>
+      <span class="badge">IA Souveraine (Duck.ai / Mistral)</span>
+    </div>
+  </header>
+
+  <!-- ÉTAPE 1 : TEMPORALITÉ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="step-num">1</span> Choisir le moment d'analyse
+    </div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btn-apriori" onclick="setMode('apriori')">
+        <strong>À priori (Préparer l'écoute)</strong>
+        <span>Je m'apprête à recevoir un élève ou j'anticipe une situation sensible.</span>
+      </button>
+      <button type="button" class="mode-btn" id="btn-aposteriori" onclick="setMode('aposteriori')">
+        <strong>À posteriori (Analyser / Reformuler)</strong>
+        <span>L'échange a déjà eu lieu : j'évalue ma réponse et cherche des alternatives.</span>
+      </button>
+    </div>
+
+    <!-- ÉTAPE 2 : PROFIL ÉLÈVE -->
+    <div class="section-title" style="margin-top: 18px;">
+      <span class="step-num">2</span> Profil de l'élève et besoins particuliers
+    </div>
+    <div class="form-group">
+      <label for="profil">Situation ou besoin particulier éventuel</label>
+      <select id="profil" onchange="updatePromptPreview()">
+        <option value="standard">Élève sans besoin particulier identifié (cycle 2, cycle 3, collège, lycée)</option>
+        <option value="jeune">Jeune enfant (maternelle / début de primaire — forte sensibilité à la suggestion)</option>
+        <option value="ebep_non_verbal">EBEP — Élève non verbal ou communication limitée (CAA, pictogrammes, gestes)</option>
+        <option value="ebep_di">EBEP — Déficience intellectuelle (phrases courtes, un sujet à la fois, suggestibilité accrue)</option>
+        <option value="ebep_langage">EBEP — Dyslexie, troubles du langage, TSA ou élève allophone (questions littérales, pas d'interprétation par un proche)</option>
+      </select>
+    </div>
+
+    <!-- ÉTAPE 3 : PAROLE ET CONTEXTE -->
+    <div class="section-title" style="margin-top: 18px;">
+      <span class="step-num">3</span> Parole de l'élève et contexte
+    </div>
+
+    <div class="form-group">
+      <label for="paroleEleve">Parole, attitude ou confidence de l'élève</label>
+      <span class="hint">Exemples rapides (cliquez pour pré-remplir) ou saisissez librement :</span>
+      <div class="chips">
+        <span class="chip" onclick="fillExample('« Mes parents se disputent tout le temps à la maison, j’ai peur quand je rentre. »')">Confidence familiale</span>
+        <span class="chip" onclick="fillExample('« À la récré, personne ne veut jouer avec moi et on se moque de mes affaires. »')">Mise à l'écart / Harcèlement</span>
+        <span class="chip" onclick="fillExample('L’élève arrive en classe en pleurant, reste mutique et refuse de s’asseoir.')">Parole empêchée / Mutisme</span>
+        <span class="chip" onclick="fillExample('« Je veux te dire un truc mais tu me jures que tu le répètes à personne. »')">Demande de secret</span>
+      </div>
+      <textarea id="paroleEleve" placeholder="Décrivez ici ce que l'élève a dit, montré ou exprimé, ainsi que le contexte (classe, couloir, fin de cours)..." oninput="updatePromptPreview()"></textarea>
+    </div>
+
+    <div class="form-group" id="group-reponse-adulte" style="display: none;">
+      <label for="reponseAdulte">Réponse spontanée de l'adulte (à analyser à posteriori)</label>
+      <span class="hint">Indiquez la phrase prononcée par l'adulte afin que l'IA identifie ce qui ouvre ou ferme le dialogue.</span>
+      <textarea id="reponseAdulte" placeholder="Ex : « Ne pleure pas, ce n'est pas si grave » ou « Est-ce que quelqu'un t'a tapé ? »..." oninput="updatePromptPreview()"></textarea>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 4 : GÉNÉRATION ET ENVOI VERS IA SOUVERAINE -->
+  <div class="card">
+    <div class="section-title">
+      <span class="step-num">4</span> Obtenir les deux propositions alternatives documentées
+    </div>
+    <p class="hint" style="margin-bottom: 12px;">
+      Le bouton ci-dessous copie automatiquement votre requête encadrée par les textes de référence dans le presse-papier, puis ouvre l'IA souveraine choisie. Il ne vous reste plus qu'à faire <strong>Coller (Ctrl+V ou appui long)</strong>.
+    </p>
+
+    <div class="btn-group">
+      <button type="button" class="btn btn-duck" onclick="launchAI('https://duck.ai', 'Duck.ai')">
+        Copier et ouvrir Duck.ai
+      </button>
+      <button type="button" class="btn btn-mistral" onclick="launchAI('https://chat.mistral.ai', 'Le Chat (Mistral AI)')">
+        Copier et ouvrir Le Chat (Mistral)
+      </button>
+      <button type="button" class="btn btn-copy" onclick="copyOnly()">
+        Copier uniquement le prompt structuré
+      </button>
+    </div>
+
+    <details style="margin-top: 16px;">
+      <summary>Voir le cadre de référence officiel intégré automatiquement dans la requête</summary>
+      <ul class="cadre-list">
+        <li><strong>Principe directeur :</strong> Une parole ouvre le dialogue quand elle laisse à l'élève la main sur son récit ; elle le ferme quand elle le suggère, le juge, le promet ou le presse (Éduscol, Académie de Grenoble).</li>
+        <li><strong>Posture de non-enquête :</strong> L'adulte accueille la parole sans chercher à établir les faits ni vérifier la véracité (qui relèvent des enquêteurs), sans confronter l'élève à la personne mise en cause, et sans faire répéter le récit (risque d'altération du souvenir — Cyr).</li>
+        <li><strong>Interdits absolus :</strong> Pas de questions fermées/suggestives (« Est-ce qu'on t'a tapé ? »), pas de mise en doute, pas de promesse de secret, pas de minimisation ni d'émotion excessive.</li>
+        <li><strong>Messages clés :</strong> Valoriser la confidence, déculpabiliser (« Ce n'est pas de ta faute »), rappeler la loi, rester honnête sur la transmission (CRIP, hiérarchie, santé/social).</li>
+        <li><strong>Vigilance EBEP (OMS / CNCPH) :</strong> Risque accru de violences (×2,9 à ×4,6). Accepter CAA, pictogrammes, dessins et comportements ; poser une seule question courte et littérale à la fois ; solliciter les personnes ressources (AESH, enseignant référent, orthophoniste) hors personne mise en cause.</li>
+      </ul>
+      <div class="prompt-preview" id="promptPreview"></div>
+    </details>
+  </div>
+</div>
+
+<div class="toast" id="toast">Prompt copié ! Collez-le dans l'interface de l'IA.</div>
+
+<script>
+  let currentMode = 'apriori';
+
+  const profilDescriptions = {
+    standard: "Élève sans besoin particulier identifié (scolarité ordinaire).",
+    jeune: "Jeune enfant (maternelle ou début de primaire) : expression verbale limitée, parole fragile et risque très élevé de suggestibilité face aux questions de l'adulte.",
+    ebep_non_verbal: "Élève à besoins éducatifs particuliers (EBEP) non verbal ou à communication limitée : accepter les pictogrammes, gestes, dessins et outils de communication alternative et augmentée (CAA) comme formes légitimes de parole.",
+    ebep_di: "Élève à besoins éducatifs particuliers (EBEP) présentant une déficience intellectuelle : forte suggestibilité sous pression (Brown et al. ; NCJRS). Utiliser uniquement des phrases courtes, un seul sujet à la fois, des questions ouvertes simples et laisser un temps de latence important.",
+    ebep_langage: "Élève à besoins éducatifs particuliers (EBEP) avec dyslexie, troubles du langage, TSA ou élève allophone : éviter toute question suggestive ou complexe, privilégier des formulations littérales et simples, et ne jamais faire interpréter par un proche."
+  };
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btn-apriori').classList.toggle('active', mode === 'apriori');
+    document.getElementById('btn-aposteriori').classList.toggle('active', mode === 'aposteriori');
+    document.getElementById('group-reponse-adulte').style.display = (mode === 'aposteriori') ? 'block' : 'none';
+    updatePromptPreview();
+  }
+
+  function fillExample(text) {
+    document.getElementById('paroleEleve').value = text;
+    updatePromptPreview();
+  }
+
+  function buildPrompt() {
+    const profilKey = document.getElementById('profil').value;
+    const profilText = profilDescriptions[profilKey];
+    const paroleEleve = document.getElementById('paroleEleve').value.trim() || "[Parole ou situation de l'élève à renseigner]";
+    const reponseAdulte = document.getElementById('reponseAdulte').value.trim();
+
+    let prompt = `Tu es un expert en formation des personnels de l'Éducation nationale sur l'accueil et le recueil de la parole de l'élève.
+Ta réponse doit être STRICTEMENT circonscrite et documentée à partir des repères institutionnels et scientifiques suivants :
+1. Règle d'or (Éduscol / Académie de Grenoble) : Une parole ouvre le dialogue quand elle laisse à l'élève la main sur son récit ; elle le ferme quand elle le suggère, le juge, le promet ou le presse.
+2. Droit d'être entendu (CIDE art. 12, Obs. gén. n°12) : Présumer la capacité de discernement, ne jamais exercer de pression pour faire parler, respecter le droit au silence.
+3. Posture de non-enquête (Éduscol / Cyr) : L'adulte reçoit la parole sans chercher à établir les faits ni vérifier leur véracité (mission des enquêteurs). Ne pas confronter l'élève à la personne mise en cause. Ne pas faire répéter le récit à plusieurs adultes (risque d'altération du témoignage). Noter les mots exacts de l'enfant et ses attitudes sans interpréter.
+4. Ce qu'il faut absolument éviter :
+   - Les questions fermées ou suggestives (« Est-ce que quelqu'un t'a tapé ? »).
+   - La remise en doute (« Tu es sûr ? Tu n'exagères pas ? »).
+   - Les fausses promesses, notamment la promesse de garder le secret.
+   - L'interrogatoire détaillé (« Raconte-moi tout depuis le début »).
+   - La culpabilisation (« Pourquoi tu n'as rien dit avant ? »), la minimisation (« Ce n'est pas si grave ») ou l'émotion excessive de l'adulte.
+5. Spécificités Élèves à Besoins Éducatifs Particuliers (OMS / CNCPH / Brown et al.) : Risque de violences multiplié par 2,9 à 4,6. Ne jamais mettre en doute leur parole. Adapter les modalités (CAA, pictogrammes, dessin, écrit, temps de pause, une seule question courte et littérale à la fois). S'appuyer si besoin sur les personnes ressources (AESH, enseignant référent, orthophoniste, médecin/assistant social scolaire) hors personne mise en cause.
+6. Après l'échange : Transmettre sans délai aux relais (hiérarchie, CRIP, procureur selon urgence) avec les mots exacts de l'élève.
+
+---
+DONNÉES DE LA SITUATION À TRAITER :
+- Temporalité : ${currentMode === 'apriori' ? "À PRIORI (préparation d'un entretien ou anticipation d'une posture d'écoute)" : "À POSTERIORI (analyse réflexive d'un échange déjà survenu)"}
+- Profil de l'élève : ${profilText}
+- Parole, attitude ou situation de l'élève : ${paroleEleve}
+`;
+
+    if (currentMode === 'aposteriori') {
+      prompt += `- Réponse formulée par l'adulte : ${reponseAdulte || "[Non précisée]"}
+`;
+    }
+
+    prompt += `
+---
+CONSIGNE DE RÉPONSE ATTENDUE :
+${currentMode === 'aposteriori' ? "1. DIAGNOSTIC : Analyse brièvement la réponse de l'adulte (ouvre-t-elle ou ferme-t-elle la parole ? Sur quel mécanisme précis : suggestion, doute, promesse, pression, minimisation, enquête ?).
+" : "1. VIGILANCE INITIALE : Rappelle en 2 lignes les points d'attention prioritaires pour accueillir cette parole selon le profil de l'élève.
+"}2. DEUX PROPOSITIONS ALTERNATIVES DE RÉPONSES CONCRÈTES (formulations exactes prêtes à être dites à l'élève, adaptées à son âge et son profil) :
+   - Proposition 1 (Posture d'accueil, de sécurisation et de déculpabilisation) : verbatim exact + justification documentée par les textes de référence.
+   - Proposition 2 (Posture d'ouverture et de relance non suggestive, ou d'honnêteté sur la suite/transmission selon la situation) : verbatim exact + justification documentée par les textes de référence.
+3. REPÈRE ACTION / TRANSMISSION : Indique en 2 lignes la conduite à tenir juste après l'échange (prise de notes factuelle, relais internes ou protection).`;
+
+    return prompt;
+  }
+
+  function updatePromptPreview() {
+    document.getElementById('promptPreview').textContent = buildPrompt();
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 4500);
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    }
+  }
+
+  async function launchAI(url, name) {
+    const parole = document.getElementById('paroleEleve').value.trim();
+    if (!parole) {
+      alert("Veuillez d'abord saisir ou sélectionner une parole ou situation d'élève à l'étape 3.");
+      document.getElementById('paroleEleve').focus();
+      return;
+    }
+    const prompt = buildPrompt();
+    await copyToClipboard(prompt);
+    showToast(`Requête copiée ! Ouverture de ${name}... Collez-la (Ctrl+V).`);
+    setTimeout(() => {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }, 600);
+  }
+
+  async function copyOnly() {
+    const parole = document.getElementById('paroleEleve').value.trim();
+    if (!parole) {
+      alert("Veuillez d'abord saisir ou sélectionner une parole ou situation d'élève à l'étape 3.");
+      document.getElementById('paroleEleve').focus();
+      return;
+    }
+    const prompt = buildPrompt();
+    await copyToClipboard(prompt);
+    showToast("Prompt structuré copié dans le presse-papier !");
+  }
+
+  // Initialisation
+  updatePromptPreview();
+</script>
+
+</body>
+</html>
